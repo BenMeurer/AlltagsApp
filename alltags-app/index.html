@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="system">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Alltag">
+  <meta name="theme-color" content="#F8F7F4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141615" media="(prefers-color-scheme: dark)">
+  <title>Alltag</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="app-shell">
+    <header id="app-header">
+      <div class="header-inner">
+        <div class="header-title-wrap">
+          <h1 id="header-title">To-Dos</h1>
+          <p id="header-subtitle" class="header-subtitle"></p>
+        </div>
+        <div id="header-actions" class="header-actions"></div>
+      </div>
+    </header>
+
+    <main id="app-main">
+      <!-- Tab: To-Dos -->
+      <section id="panel-todos" class="tab-panel active" aria-label="To-Dos">
+        <div class="segmented-control" role="tablist" aria-label="To-Do-Ansicht">
+          <button type="button" class="seg-btn active" data-todo-view="today">Heute</button>
+          <button type="button" class="seg-btn" data-todo-view="upcoming">Demnächst</button>
+          <button type="button" class="seg-btn" data-todo-view="later">Später</button>
+        </div>
+
+        <form id="todo-quick-form" class="quick-add-row" autocomplete="off">
+          <input
+            id="todo-quick-input"
+            type="text"
+            class="quick-input"
+            placeholder="Neue Aufgabe hinzufügen..."
+            aria-label="Neue Aufgabe hinzufügen"
+          >
+          <button type="button" id="todo-open-details-btn" class="icon-btn subtle" title="Mit Details anlegen" aria-label="Mit Details anlegen">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="14" y2="12"/><line x1="4" y1="17" x2="10" y2="17"/><line x1="17" y1="14" x2="17" y2="20"/><line x1="14" y1="17" x2="20" y2="17"/></svg>
+          </button>
+          <button type="submit" class="add-submit-btn" aria-label="Aufgabe speichern">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+        </form>
+
+        <div id="todo-list-container" class="section-stack"></div>
+      </section>
+
+      <!-- Tab: Einkaufsliste -->
+      <section id="panel-shopping" class="tab-panel" aria-label="Einkaufsliste">
+        <div class="shopping-top-bar">
+          <div id="shopping-lists-chips" class="chips-scroll"></div>
+        </div>
+
+        <div id="shopping-mode-bar" class="mode-banner"></div>
+
+        <div id="shopping-add-wrap" class="shopping-add-wrap">
+          <form id="shopping-quick-form" class="quick-add-row" autocomplete="off">
+            <input
+              id="shopping-quick-input"
+              type="text"
+              class="quick-input"
+              placeholder="Artikel hinzufügen (z. B. 2x Tofu)..."
+              aria-label="Artikel zur Einkaufsliste hinzufügen"
+            >
+            <button type="submit" class="add-submit-btn" aria-label="Artikel hinzufügen">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+          </form>
+          <div id="shopping-suggestions" class="suggestions-list hidden" role="listbox"></div>
+        </div>
+
+        <div id="shopping-quick-chips" class="quick-chips-wrap"></div>
+        <div id="shopping-list-container" class="section-stack"></div>
+      </section>
+
+      <!-- Tab: Packlisten -->
+      <section id="panel-packing" class="tab-panel" aria-label="Packlisten">
+        <div id="packing-container" class="section-stack"></div>
+      </section>
+
+      <!-- Tab: Notizen -->
+      <section id="panel-notes" class="tab-panel" aria-label="Notizen">
+        <div class="notes-toolbar">
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input
+              id="notes-search-input"
+              type="search"
+              class="search-input"
+              placeholder="Notizen durchsuchen..."
+              aria-label="Notizen durchsuchen"
+            >
+          </div>
+          <button type="button" id="notes-new-btn" class="primary-btn compact">Neue Notiz</button>
+        </div>
+        <div id="notes-container" class="section-stack"></div>
+      </section>
+
+      <!-- Tab: Tages-Routinen (optional) -->
+      <section id="panel-routines" class="tab-panel" aria-label="Tages-Routinen">
+        <div id="routines-container" class="section-stack"></div>
+      </section>
+    </main>
+
+    <div id="toast-container" aria-live="polite"></div>
+
+    <nav id="bottom-nav" aria-label="Hauptnavigation"></nav>
+  </div>
+
+  <!-- Vollbild-Overlay: Fokus-Modus -->
+  <div id="focus-overlay" class="fullscreen-overlay hidden" role="dialog" aria-modal="true" aria-label="Fokus-Modus">
+    <div class="overlay-header">
+      <span class="overlay-badge">Fokus-Modus</span>
+      <button type="button" id="focus-close-btn" class="icon-btn" aria-label="Fokus-Modus schließen">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div id="focus-body" class="overlay-body"></div>
+  </div>
+
+  <!-- Vollbild-Overlay: Abend-Aufräumen -->
+  <div id="evening-overlay" class="fullscreen-overlay hidden" role="dialog" aria-modal="true" aria-label="Abend-Aufräumen">
+    <div class="overlay-header">
+      <span class="overlay-badge">Abend-Aufräumen</span>
+      <button type="button" id="evening-close-btn" class="icon-btn" aria-label="Abend-Aufräumen schließen">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div id="evening-body" class="overlay-body"></div>
+  </div>
+
+  <!-- Bottom Sheet -->
+  <div id="sheet-backdrop" class="sheet-backdrop hidden"></div>
+  <div id="bottom-sheet" class="bottom-sheet hidden" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-header">
+      <h2 id="sheet-title"></h2>
+      <button type="button" id="sheet-close-btn" class="icon-btn" aria-label="Schließen">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div id="sheet-content" class="sheet-content"></div>
+  </div>
+
+  <input id="backup-file-input" type="file" accept="application/json,.json" class="hidden">
+
+  <script src="./js/vegan-catalog.js" defer></script>
+  <script src="./js/utils.js" defer></script>
+  <script src="./js/storage.js" defer></script>
+  <script src="./js/app.js" defer></script>
+</body>
+</html>
